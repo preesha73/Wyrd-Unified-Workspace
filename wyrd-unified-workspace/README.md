@@ -107,4 +107,4 @@ Design decisions, implementation integration and interface testing were reviewed
 
 ## Live Demo
 
-[View Nexus on Vercel](INSERT_DEPLOYMENT_URL)
+[View Nexus on Vercel](https://wyrd-unified-workspace.vercel.app/?utm_source=chatgpt.com)
