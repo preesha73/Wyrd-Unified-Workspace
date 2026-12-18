@@ -463,3 +463,50 @@
     font-size: 10px;
   }
 }
+/* MOBILE LAYOUT REFINEMENT */
+
+@media (max-width: 600px) {
+  .app-shell,
+  .app-main,
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .topbar {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .topbar-right {
+    flex-shrink: 0;
+  }
+
+  .workspace-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 24px 16px;
+  }
+
+  .section-heading {
+    gap: 8px;
+  }
+
+  .section-meta {
+    flex-shrink: 0;
+  }
+}
