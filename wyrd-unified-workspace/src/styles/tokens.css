@@ -1,5 +1,29 @@
 
 :root {
+  /* Semantic status colours */
+
+--status-us: #943f36;
+--status-us-soft: #f5e8e4;
+
+--status-client: #805916;
+--status-client-soft: #f4ecdb;
+
+--status-progress: #496b80;
+--status-progress-soft: #e6edf2;
+
+--status-completed: #315c48;
+--status-completed-soft: #e4ede6;
+
+/* Interaction colours */
+
+--interaction-hover: #edf2ee;
+--interaction-active: #dce8df;
+--interaction-accent: #527a61;
+
+/* Motion */
+
+--transition-fast: 150ms ease;
+--transition-normal: 180ms ease;
   /* Brand colours */
   --color-graphite: #202825;
   --color-forest: #315c48;

@@ -1,10 +1,12 @@
 
 import { useState } from 'react';
+
 import {
   Link,
   useLocation,
   useOutletContext,
   Navigate,
+  useNavigate,
 } from 'react-router-dom';
 
 import {
@@ -24,10 +26,13 @@ const filters = [
   { value: 'all', label: 'All records' },
   { value: 'waiting-on-us', label: 'Waiting on us' },
   { value: 'waiting-on-client', label: 'Waiting on client' },
+  { value: 'in-progress', label: 'In progress' },
   { value: 'completed', label: 'Completed' },
 ];
 
 function ModuleContent({ config }) {
+  const navigate = useNavigate();
+
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
 
@@ -69,6 +74,11 @@ function ModuleContent({ config }) {
       label: 'Waiting on client',
       value: 'waiting-on-client',
       tone: 'client',
+    },
+    {
+        label: 'In progress',
+        value: 'in-progress',
+        tone: 'progress',
     },
     {
       label: 'Completed',
@@ -188,7 +198,23 @@ function ModuleContent({ config }) {
                   const client = getClient(record.clientId);
 
                   return (
-                    <tr key={record.id}>
+                    <tr
+                        key={record.id}
+                        className="module-row--clickable"
+                        onClick={(event) => {
+                            if (
+                            event.target.closest('a, button, input, select')
+                            ) {
+                            return;
+                            }
+
+                            if (window.getSelection()?.toString()) {
+                            return;
+                            }
+
+                            navigate(`/clients/${record.clientId}`);
+                        }}
+                        >
                       <td>
                         <span className="module-record-id">
                           {record.id}

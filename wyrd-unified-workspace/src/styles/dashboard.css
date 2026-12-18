@@ -61,12 +61,12 @@
 
 .summary-card--us {
   --summary-accent: #a34d43;
-  --summary-soft: #f5e8e4;
+  --summary-soft: var(--status-us-soft);
 }
 
 .summary-card--client {
   --summary-accent: #90651f;
-  --summary-soft: #f4ecdb;
+  --summary-soft: var(--status-client-soft);
 }
 
 .summary-card--forest {
@@ -396,13 +396,13 @@
 }
 
 .responsibility-tag--us {
-  color: #943f36;
-  background: #f5e8e4;
+  color: var(--status-us);
+  background: var(--status-us-soft);
 }
 
 .responsibility-tag--client {
-  color: #805916;
-  background: #f4ecdb;
+  color: var(--status-client);
+  background: var(--status-client-soft);
 }
 
 .responsibility-dot {

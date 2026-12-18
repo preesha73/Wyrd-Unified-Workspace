@@ -2,8 +2,8 @@
 /* SHARED RESPONSIBILITY STATES */
 
 .responsibility-tag--progress {
-  color: #496b80;
-  background: #e6edf2;
+  color: var(--status-progress);
+  background: var(--status-progress-soft);
 }
 
 .responsibility-tag--completed {
@@ -126,11 +126,11 @@
 }
 
 .directory-us strong {
-  color: #943f36;
+  color: var(--status-us);
 }
 
 .directory-client strong {
-  color: #805916;
+  color: var(--status-client);
 }
 
 .directory-message {
@@ -357,14 +357,14 @@
 }
 
 .responsibility-panel {
-  --panel-accent: #943f36;
-  --panel-soft: #f5e8e4;
+  --panel-accent: var(--status-us);
+  --panel-soft: var(--status-us-soft);
   border-top: 3px solid var(--panel-accent);
 }
 
 .responsibility-panel--client {
-  --panel-accent: #805916;
-  --panel-soft: #f4ecdb;
+  --panel-accent: var(--status-client);
+  --panel-soft: var(--status-client-soft);
 }
 
 .responsibility-panel-header {

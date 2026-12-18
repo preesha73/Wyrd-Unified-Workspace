@@ -36,11 +36,11 @@
 }
 
 .module-summary--us strong {
-  color: #943f36;
+  color: var(--status-us);
 }
 
 .module-summary--client strong {
-  color: #805916;
+  color: var(--status-client);
 }
 
 .module-summary--forest strong {
@@ -197,5 +197,73 @@
 @media (prefers-reduced-motion: reduce) {
   .module-summary {
     transition: none;
+  }
+}
+
+/* INTERACTIVE TABLE ROWS */
+
+.module-row--clickable {
+  cursor: pointer;
+}
+
+.module-row--clickable td {
+  transition: background-color 150ms ease;
+}
+
+.module-row--clickable:hover td {
+  background-color: var(--interaction-hover);
+}
+
+.module-row--clickable:hover td:first-child {
+  box-shadow: inset 3px 0 0 #527a61;
+}
+
+.module-row--clickable:hover .module-record-title {
+  color: var(--color-primary);
+}
+
+.module-row--clickable:hover .module-open-link {
+  background: var(--interaction-active);
+}
+
+.module-open-link svg {
+  transition: transform 150ms ease;
+}
+
+.module-row--clickable:hover .module-open-link svg {
+  transform: translate(2px, -2px);
+}
+
+.module-row--clickable:focus-within td {
+  background-color: var(--interaction-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-row--clickable td,
+  .module-open-link svg {
+    transition: none;
+  }
+
+  .module-row--clickable:hover .module-open-link svg {
+    transform: none;
+  }
+}
+.module-summary-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.module-summary--progress strong {
+  color: var(--status-progress);
+}
+
+@media (max-width: 1100px) {
+  .module-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .module-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

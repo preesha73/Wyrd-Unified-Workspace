@@ -1,49 +1,35 @@
 
-const statuses = {
-  'waiting-on-us': {
-    label: 'Waiting on us',
-    tone: 'danger',
-  },
-  'waiting-on-client': {
-    label: 'Waiting on client',
-    tone: 'warning',
-  },
-  'in-progress': {
-    label: 'In progress',
-    tone: 'info',
-  },
-  completed: {
-    label: 'Completed',
-    tone: 'success',
-  },
-  'not-started': {
-    label: 'Not started',
-    tone: 'neutral',
-  },
-  overdue: {
-    label: 'Overdue',
-    tone: 'danger',
-  },
-  approved: {
-    label: 'Approved',
-    tone: 'success',
-  },
-  scheduled: {
-    label: 'Scheduled',
-    tone: 'info',
-  },
+const labels = {
+  'waiting-on-us': 'Waiting on us',
+  'waiting-on-client': 'Waiting on client',
+  'in-progress': 'In progress',
+  completed: 'Completed',
+  'not-started': 'Not started',
+  overdue: 'Overdue',
 };
 
-export default function StatusTag({ status, label }) {
-  const config = statuses[status] || {
-    label: status || 'Unknown',
-    tone: 'neutral',
-  };
+const tones = {
+  'waiting-on-us': 'us',
+  'waiting-on-client': 'client',
+  'in-progress': 'progress',
+  completed: 'completed',
+  'not-started': 'neutral',
+  overdue: 'overdue',
+};
 
+export default function StatusTag({ status }) {
   return (
-    <span className={`status-tag status-tag--${config.tone}`}>
-      <span className="status-dot" aria-hidden="true" />
-      {label || config.label}
+    <span
+      className={`responsibility-tag responsibility-tag--${
+        tones[status] || 'neutral'
+      }`}
+    >
+      <span
+        className="responsibility-dot"
+        aria-hidden="true"
+      />
+
+      {labels[status] || status}
     </span>
   );
 }
