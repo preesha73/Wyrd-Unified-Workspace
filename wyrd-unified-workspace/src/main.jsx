@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/components.css';
 import './styles/design-system.css';
+import './styles/layout.css';
 
 import App from './App.jsx';
 

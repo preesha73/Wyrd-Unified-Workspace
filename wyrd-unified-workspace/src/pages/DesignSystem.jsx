@@ -83,7 +83,7 @@ export default function DesignSystem() {
   });
 
   return (
-    <main className="design-system">
+    <div className="design-system">
       <header className="ds-header">
         <span className="ds-eyebrow">
           NEXUS / FOUNDATIONS
@@ -310,6 +310,6 @@ export default function DesignSystem() {
       <footer className="ds-footer">
         Nexus Design System · Version 1.0
       </footer>
-    </main>
+    </div>
   );
 }
