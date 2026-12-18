@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-
+import ClientDetail from './pages/ClientDetail';
 import {
   BrowserRouter,
   Routes,
@@ -71,6 +71,10 @@ export default function App() {
               />
             ))}
 
+          <Route
+            path="/clients/:clientId"
+            element={<ClientDetail />}
+          />
           <Route
             path="/design-system"
             element={<DesignSystem />}
