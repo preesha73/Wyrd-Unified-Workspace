@@ -104,10 +104,12 @@ export default function Clients() {
             )[0];
 
             return (
-              <Card
+              <Link
                 key={client.id}
-                className="directory-card"
-              >
+                to={`/clients/${client.id}`}
+                className="card directory-card directory-card--clickable"
+                aria-label={`Open ${client.name} workspace`}
+                >
                 <div className="directory-card-header">
                   <div
                     className="client-avatar"
@@ -165,14 +167,11 @@ export default function Clients() {
                   </span>
                 </div>
 
-                <Link
-                  to={`/clients/${client.id}`}
-                  className="directory-link"
-                >
-                  Open client workspace
-                  <ArrowUpRight size={16} />
-                </Link>
-              </Card>
+                <div className="directory-link">
+                    Open client workspace
+                    <ArrowUpRight size={16} />
+                </div>
+              </Link>
             );
           })}
         </div>

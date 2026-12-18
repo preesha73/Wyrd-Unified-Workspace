@@ -634,3 +634,61 @@
     transition: none;
   }
 }
+
+/* INTERACTIVE CLIENT CARDS */
+
+.directory-card--clickable {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.directory-card--clickable:hover {
+  transform: translateY(-3px);
+  border-color: #789784;
+  box-shadow: 0 6px 18px rgba(32, 40, 37, 0.07);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.directory-card--clickable:hover .directory-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.directory-link svg {
+  transition: transform 180ms ease;
+}
+
+.directory-card--clickable:hover .directory-link svg {
+  transform: translate(2px, -2px);
+}
+
+.directory-card--clickable:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.directory-card--clickable:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-card--clickable,
+  .directory-link svg {
+    transition: none;
+  }
+
+  .directory-card--clickable:hover,
+  .directory-card--clickable:hover .directory-link svg {
+    transform: none;
+  }
+}

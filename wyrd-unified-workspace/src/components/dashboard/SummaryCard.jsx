@@ -1,6 +1,5 @@
 
 import { ArrowUpRight } from 'lucide-react';
-import Card from '../Card';
 
 export default function SummaryCard({
   label,
@@ -12,10 +11,18 @@ export default function SummaryCard({
   active = false,
 }) {
   return (
-    <Card
-      className={`summary-card summary-card--${tone} ${
+    <button
+      type="button"
+      className={`card summary-card summary-card--clickable summary-card--${tone} ${
         active ? 'summary-card--active' : ''
       }`}
+      onClick={onClick}
+      aria-label={`View ${label.toLowerCase()}`}
+      aria-pressed={
+        tone === 'us' || tone === 'client'
+          ? active
+          : undefined
+      }
     >
       <div className="summary-card-top">
         <span>{label}</span>
@@ -32,18 +39,10 @@ export default function SummaryCard({
       <div className="summary-card-bottom">
         <p>{description}</p>
 
-        {onClick && (
-          <button
-            type="button"
-            className="summary-action"
-            aria-label={`View ${label.toLowerCase()}`}
-            aria-pressed={active}
-            onClick={onClick}
-          >
-            <ArrowUpRight size={17} />
-          </button>
-        )}
+        <span className="summary-action">
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </span>
       </div>
-    </Card>
+    </button>
   );
 }
