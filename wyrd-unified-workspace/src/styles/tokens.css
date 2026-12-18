@@ -1,0 +1,89 @@
+
+:root {
+  /* Brand colours */
+  --color-graphite: #202825;
+  --color-forest: #315c48;
+  --color-forest-hover: #254a39;
+  --color-sage: #e3ebe5;
+
+  /* Surfaces */
+  --color-bg: #f5f6f4;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0f3f0;
+  --color-border: #dfe4df;
+
+  /* Text */
+  --color-text: #202825;
+  --color-text-secondary: #606c65;
+  --color-text-muted: #68756d;
+
+  /* Primary actions */
+  --color-primary: var(--color-forest);
+  --color-primary-hover: var(--color-forest-hover);
+  --color-primary-soft: var(--color-sage);
+  --color-on-primary: #ffffff;
+
+  /* Semantic colours */
+  --color-danger: #a63d40;
+  --color-danger-soft: #f8e8e8;
+
+  --color-warning: #8a5a12;
+  --color-warning-soft: #f8efdc;
+
+  --color-success: #315c48;
+  --color-success-soft: #e3ebe5;
+
+  --color-info: #3b6175;
+  --color-info-soft: #e5eef3;
+
+  /* Sidebar */
+  --sidebar-bg: #202825;
+  --sidebar-text: #bac6be;
+  --sidebar-active: #34483c;
+  --sidebar-border: #39443d;
+  --sidebar-width: 240px;
+
+  /* Typography */
+  --font-family: 'Manrope', sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Borders */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(32, 40, 37, 0.05);
+  --shadow-md: 0 4px 16px rgba(32, 40, 37, 0.08);
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+}
