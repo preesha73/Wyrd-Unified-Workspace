@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import {
   FolderKanban,
@@ -8,6 +9,7 @@ import {
   UserRoundPlus,
   ChartNoAxesCombined,
   FolderOpen,
+  ArrowUpRight,
 } from 'lucide-react';
 
 import Card from '../Card';
@@ -44,22 +46,58 @@ const tabs = [
   },
 ];
 
+/* SHARED CLICKABLE RECORD */
+
+function RecordLink({ record, module, children }) {
+  return (
+    <Link
+      to={`/${module}?record=${encodeURIComponent(record.id)}`}
+      className="account-record account-record--clickable"
+      aria-label={`Open ${record.title} in ${module}`}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* SHARED RECORD HEADING */
+
+function RecordHeading({ record }) {
+  return (
+    <div className="account-record-heading">
+      <div>
+        <span className="record-id">
+          {record.id}
+        </span>
+
+        <h3>{record.title}</h3>
+      </div>
+
+      <div className="account-record-actions">
+        <ResponsibilityTag status={record.status} />
+
+        <ArrowUpRight
+          size={17}
+          className="account-record-arrow"
+          aria-hidden="true"
+        />
+      </div>
+    </div>
+  );
+}
+
+/* PROJECT RECORD */
+
 function ProjectRecord({ record }) {
   return (
-    <div className="account-record">
-      <div className="account-record-heading">
-        <div>
-          <span className="record-id">{record.id}</span>
-          <h3>{record.title}</h3>
-        </div>
-
-        <ResponsibilityTag status={record.status} />
-      </div>
+    <RecordLink record={record} module="projects">
+      <RecordHeading record={record} />
 
       <p>{record.task}</p>
 
       <div className="project-progress-label">
         <span>Project progress</span>
+
         <strong>{record.progress}%</strong>
       </div>
 
@@ -72,17 +110,22 @@ function ProjectRecord({ record }) {
         aria-valuenow={record.progress}
       >
         <div
-          style={{ width: `${record.progress}%` }}
+          style={{
+            width: `${record.progress}%`,
+          }}
         />
       </div>
 
       <div className="account-record-meta">
         <span>Owner: {record.owner}</span>
+
         <span>Due: {record.due}</span>
       </div>
-    </div>
+    </RecordLink>
   );
 }
+
+/* CLIENT MESSAGE */
 
 function MessageRecord({ record }) {
   return (
@@ -90,6 +133,7 @@ function MessageRecord({ record }) {
       <div className="account-record-heading">
         <div>
           <h3>{record.sender}</h3>
+
           <span className="record-id">
             {record.timestamp}
           </span>
@@ -105,17 +149,12 @@ function MessageRecord({ record }) {
   );
 }
 
+/* FINANCE RECORD */
+
 function FinanceRecord({ record }) {
   return (
-    <div className="account-record">
-      <div className="account-record-heading">
-        <div>
-          <span className="record-id">{record.id}</span>
-          <h3>{record.title}</h3>
-        </div>
-
-        <ResponsibilityTag status={record.status} />
-      </div>
+    <RecordLink record={record} module="finance">
+      <RecordHeading record={record} />
 
       <strong className="account-amount">
         {formatCurrency(record.amount)}
@@ -125,47 +164,41 @@ function FinanceRecord({ record }) {
 
       <div className="account-record-meta">
         <span>Status: {record.paymentStatus}</span>
+
         <span>Due: {record.due}</span>
+
         <span>Owner: {record.owner}</span>
       </div>
-    </div>
+    </RecordLink>
   );
 }
 
+/* HIRING RECORD */
+
 function HiringRecord({ record }) {
   return (
-    <div className="account-record">
-      <div className="account-record-heading">
-        <div>
-          <span className="record-id">{record.id}</span>
-          <h3>{record.title}</h3>
-        </div>
-
-        <ResponsibilityTag status={record.status} />
-      </div>
+    <RecordLink record={record} module="hiring">
+      <RecordHeading record={record} />
 
       <p>Candidate: {record.candidate}</p>
+
       <p>{record.task}</p>
 
       <div className="account-record-meta">
         <span>Owner: {record.owner}</span>
+
         <span>Due: {record.due}</span>
       </div>
-    </div>
+    </RecordLink>
   );
 }
 
+/* SALES RECORD */
+
 function SalesRecord({ record }) {
   return (
-    <div className="account-record">
-      <div className="account-record-heading">
-        <div>
-          <span className="record-id">{record.id}</span>
-          <h3>{record.title}</h3>
-        </div>
-
-        <ResponsibilityTag status={record.status} />
-      </div>
+    <RecordLink record={record} module="sales">
+      <RecordHeading record={record} />
 
       <strong className="account-amount">
         {formatCurrency(record.amount)}
@@ -175,12 +208,16 @@ function SalesRecord({ record }) {
 
       <div className="account-record-meta">
         <span>Stage: {record.stage}</span>
+
         <span>Owner: {record.owner}</span>
+
         <span>Due: {record.due}</span>
       </div>
-    </div>
+    </RecordLink>
   );
 }
+
+/* RECORD COMPONENT MAPPING */
 
 const recordComponents = {
   projects: ProjectRecord,
@@ -189,6 +226,8 @@ const recordComponents = {
   hiring: HiringRecord,
   opportunities: SalesRecord,
 };
+
+/* ACCOUNT OVERVIEW */
 
 export default function AccountOverview({
   workspace,
@@ -244,7 +283,10 @@ export default function AccountOverview({
                 }`}
                 onClick={() => setActiveTab(tab.id)}
               >
-                <Icon size={16} />
+                <Icon
+                  size={16}
+                  aria-hidden="true"
+                />
 
                 {tab.label}
 

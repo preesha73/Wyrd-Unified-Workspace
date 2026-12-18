@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import {
   Link,
@@ -7,6 +7,7 @@ import {
   useOutletContext,
   Navigate,
   useNavigate,
+  useSearchParams,
 } from 'react-router-dom';
 
 import {
@@ -30,8 +31,40 @@ const filters = [
   { value: 'completed', label: 'Completed' },
 ];
 
+const summary = [
+  {
+    label: 'Total records',
+    value: 'all',
+    tone: 'neutral',
+  },
+  {
+    label: 'Waiting on us',
+    value: 'waiting-on-us',
+    tone: 'us',
+  },
+  {
+    label: 'Waiting on client',
+    value: 'waiting-on-client',
+    tone: 'client',
+  },
+  {
+    label: 'In progress',
+    value: 'in-progress',
+    tone: 'progress',
+  },
+  {
+    label: 'Completed',
+    value: 'completed',
+    tone: 'forest',
+  },
+];
+
 function ModuleContent({ config }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const selectedRecordId = searchParams.get('record');
+  const selectedRecordRef = useRef(null);
 
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
@@ -59,33 +92,37 @@ function ModuleContent({ config }) {
     return matchesSearch && matchesFilter;
   });
 
-  const summary = [
-    {
-      label: 'Total records',
-      value: 'all',
-      tone: 'neutral',
-    },
-    {
-      label: 'Waiting on us',
-      value: 'waiting-on-us',
-      tone: 'us',
-    },
-    {
-      label: 'Waiting on client',
-      value: 'waiting-on-client',
-      tone: 'client',
-    },
-    {
-        label: 'In progress',
-        value: 'in-progress',
-        tone: 'progress',
-    },
-    {
-      label: 'Completed',
-      value: 'completed',
-      tone: 'forest',
-    },
-  ];
+  const selectedRecordVisible = filtered.some(
+    (record) => String(record.id) === selectedRecordId
+  );
+
+  useEffect(() => {
+    if (!selectedRecordId || !selectedRecordVisible) return;
+
+    selectedRecordRef.current?.scrollIntoView({
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+        ? 'auto'
+        : 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+  }, [selectedRecordId, selectedRecordVisible]);
+
+  function openClient(event, record) {
+    if (
+      event.target.closest('a, button, input, select')
+    ) {
+      return;
+    }
+
+    if (window.getSelection()?.toString()) {
+      return;
+    }
+
+    navigate(`/clients/${record.clientId}`);
+  }
 
   return (
     <div className="workspace-page module-page">
@@ -95,6 +132,7 @@ function ModuleContent({ config }) {
         </span>
 
         <h1>{config.title}</h1>
+
         <p>{config.description}</p>
       </header>
 
@@ -119,6 +157,7 @@ function ModuleContent({ config }) {
               onClick={() => setFilter(item.value)}
             >
               <span>{item.label}</span>
+
               <strong>{count}</strong>
             </button>
           );
@@ -150,7 +189,10 @@ function ModuleContent({ config }) {
           </div>
         </div>
 
-        <div className="attention-filters">
+        <div
+          className="attention-filters"
+          aria-label="Filter records"
+        >
           {filters.map((item) => (
             <button
               key={item.value}
@@ -180,6 +222,7 @@ function ModuleContent({ config }) {
               <thead>
                 <tr>
                   <th scope="col">Name</th>
+
                   <th scope="col">Client</th>
 
                   {config.columns.map((column) => (
@@ -189,6 +232,7 @@ function ModuleContent({ config }) {
                   ))}
 
                   <th scope="col">Status</th>
+
                   <th scope="col">Open</th>
                 </tr>
               </thead>
@@ -197,24 +241,26 @@ function ModuleContent({ config }) {
                 {filtered.map((record) => {
                   const client = getClient(record.clientId);
 
+                  const isSelected =
+                    selectedRecordId === String(record.id);
+
                   return (
                     <tr
-                        key={record.id}
-                        className="module-row--clickable"
-                        onClick={(event) => {
-                            if (
-                            event.target.closest('a, button, input, select')
-                            ) {
-                            return;
-                            }
-
-                            if (window.getSelection()?.toString()) {
-                            return;
-                            }
-
-                            navigate(`/clients/${record.clientId}`);
-                        }}
-                        >
+                      key={record.id}
+                      ref={
+                        isSelected
+                          ? selectedRecordRef
+                          : null
+                      }
+                      className={`module-row--clickable ${
+                        isSelected
+                          ? 'module-row--selected'
+                          : ''
+                      }`}
+                      onClick={(event) =>
+                        openClient(event, record)
+                      }
+                    >
                       <td>
                         <span className="module-record-id">
                           {record.id}
@@ -262,7 +308,10 @@ function ModuleContent({ config }) {
                           to={`/clients/${record.clientId}`}
                           aria-label={`Open ${client?.name || 'client'} workspace`}
                         >
-                          <ArrowUpRight size={17} />
+                          <ArrowUpRight
+                            size={17}
+                            aria-hidden="true"
+                          />
                         </Link>
                       </td>
                     </tr>
@@ -278,7 +327,7 @@ function ModuleContent({ config }) {
 }
 
 export default function ModulePage() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { role } = useOutletContext();
 
   const moduleId = pathname.split('/')[1];
@@ -294,7 +343,7 @@ export default function ModulePage() {
 
   return (
     <ModuleContent
-      key={moduleId}
+      key={`${moduleId}-${search}`}
       config={config}
     />
   );

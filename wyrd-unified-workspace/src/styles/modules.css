@@ -267,3 +267,30 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* SELECTED RECORD — CROSS-MODULE NAVIGATION */
+
+.module-row--selected td,
+.module-row--selected:hover td {
+  background-color: var(--interaction-active);
+}
+
+.module-row--selected td:first-child,
+.module-row--selected:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.module-row--selected .module-record-title {
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+.module-row--selected .module-open-link {
+  background-color: var(--color-primary-soft);
+}
+
+.module-record-title:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
