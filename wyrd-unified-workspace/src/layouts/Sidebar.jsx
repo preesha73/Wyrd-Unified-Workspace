@@ -55,7 +55,7 @@ export default function Sidebar({
           />
 
           <div>
-            <span className="brand-name">nexus.</span>
+            <span className="brand-name">Nexus</span>
             <span className="brand-caption">
               Studio workspace
             </span>

@@ -1,16 +1,34 @@
 
 import {
   Menu,
-  ChevronDown,
   ChevronRight,
+  ShieldCheck,
+  PenTool,
 } from 'lucide-react';
 
 import { useLocation, Link } from 'react-router-dom';
+
+import Dropdown from '../components/Dropdown';
 
 import {
   navigation,
   resourceNavigation,
 } from '../data/navigation';
+
+const roleOptions = [
+  {
+    value: 'manager',
+    label: 'Studio manager',
+    description: 'All five modules',
+    icon: ShieldCheck,
+  },
+  {
+    value: 'editor',
+    label: 'Editor',
+    description: 'Projects and Clients',
+    icon: PenTool,
+  },
+];
 
 export default function Topbar({
   role,
@@ -64,32 +82,17 @@ export default function Topbar({
 
       <div className="topbar-right">
         <div className="role-control">
-          <label htmlFor="workspace-role">
+          <span className="role-label">
             Preview as
-          </label>
+          </span>
 
-          <div className="role-select-wrapper">
-            <select
-              id="workspace-role"
-              value={role}
-              onChange={(event) =>
-                onRoleChange(event.target.value)
-              }
-            >
-              <option value="manager">
-                Studio manager
-              </option>
-
-              <option value="editor">
-                Editor
-              </option>
-            </select>
-
-            <ChevronDown
-              size={15}
-              aria-hidden="true"
-            />
-          </div>
+          <Dropdown
+            label="Preview as"
+            menuLabel="Switch workspace role"
+            options={roleOptions}
+            value={role}
+            onChange={onRoleChange}
+          />
         </div>
       </div>
     </header>
