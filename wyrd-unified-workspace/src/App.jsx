@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import ClientDetail from './pages/ClientDetail';
+import Clients from './pages/Clients';
 import {
   BrowserRouter,
   Routes,
@@ -53,7 +54,9 @@ export default function App() {
           <Route index element={<Home />} />
 
           {navigation
-            .filter((item) => item.id !== 'home')
+            .filter(
+              (item) => !['home', 'clients'].includes(item.id)
+            )
             .map((item) => (
               <Route
                 key={item.id}
@@ -70,6 +73,13 @@ export default function App() {
                 }
               />
             ))}
+
+          <Route path="/clients" element={<Clients />} />
+
+          <Route
+            path="/clients/:clientId"
+            element={<ClientDetail />}
+          />
 
           <Route
             path="/clients/:clientId"

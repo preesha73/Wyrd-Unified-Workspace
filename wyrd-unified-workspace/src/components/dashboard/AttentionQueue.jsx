@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ArrowUpRight, ListChecks } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import ResponsibilityTag from '../ResponsibilityTag';
 import Card from '../Card';
 import Button from '../Button';
 import EmptyState from '../EmptyState';
@@ -114,31 +115,19 @@ export default function AttentionQueue({
                 </div>
 
                 <div className="attention-row-status">
-                  <span
-                    className={`responsibility-tag ${
-                      item.status === 'waiting-on-us'
-                        ? 'responsibility-tag--us'
-                        : 'responsibility-tag--client'
-                    }`}
-                  >
-                    <span className="responsibility-dot" />
+                    <ResponsibilityTag status={item.status} />
 
-                    {item.status === 'waiting-on-us'
-                      ? 'Waiting on us'
-                      : 'Waiting on client'}
-                  </span>
-
-                  <span
-                    className={`attention-due ${
-                      item.due === 'Yesterday'
-                        ? 'attention-due--overdue'
-                        : ''
-                    }`}
-                  >
-                    {item.due === 'Yesterday'
-                      ? 'Overdue'
-                      : item.due}
-                  </span>
+                    <span
+                        className={`attention-due ${
+                        item.due === 'Yesterday'
+                            ? 'attention-due--overdue'
+                            : ''
+                        }`}
+                    >
+                        {item.due === 'Yesterday'
+                        ? 'Overdue'
+                        : item.due}
+                    </span>
                 </div>
 
                 <Link
